@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="km" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khmer TechFix - ក្រុមការងារជួសជុលកុំព្យូទ័រ</title>
+    
+    <!-- Google Fonts: Kantumruy Pro & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Kantumruy Pro"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#080d1a',
+                        },
+                        electric: {
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            400: '#3b82f6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-navy-900 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-laptop-medical text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold text-navy-900 tracking-tight leading-none">Khmer TechFix</span>
+                        <span class="block text-xs font-medium text-blue-600 mt-1">ជួសជុលកុំព្យូទ័រដោយទំនុកចិត្ត</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+                    <a href="#home" class="hover:text-blue-600 transition-colors py-2">ទំព័រដើម</a>
+                    <a href="#services" class="hover:text-blue-600 transition-colors py-2">សេវាកម្ម</a>
+                    <a href="#tools" onclick="switchToolTab('estimator')" class="hover:text-blue-600 transition-colors py-2">តម្លៃសេវា</a>
+                    <a href="#team" class="hover:text-blue-600 transition-colors py-2">ក្រុមការងារ</a>
+                    <a href="#tools" onclick="switchToolTab('tracker')" class="hover:text-blue-600 transition-colors py-2 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        តាមដានការជួសជុល
+                    </a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openBookingModal()" class="hidden sm:inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-xl shadow-md shadow-blue-600/20 transition-all active:scale-95 text-sm">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>ណាត់ជួបជួសជុល</span>
+                    </button>
+                    
+                    <!-- Mobile Hamburger Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="បើកម៉ឺនុយ" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">ទំព័រដើម</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">សេវាកម្ម</a>
+            <a href="#tools" onclick="toggleMobileMenu(); switchToolTab('estimator')" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">តម្លៃសេវា</a>
+            <a href="#team" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">ក្រុមការងារ</a>
+            <a href="#tools" onclick="toggleMobileMenu(); switchToolTab('tracker')" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">តាមដានការជួសជុល</a>
+            <div class="pt-2">
+                <button onclick="toggleMobileMenu(); openBookingModal()" class="w-full flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold px-5 py-3.5 rounded-xl shadow-md">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span>ណាត់ជួបជួសជុល</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 text-white py-16 sm:py-24 lg:py-28">
+        <!-- Decorative Tech Grid & Glow -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#60a5fa 1px, transparent 1px); background-size: 28px 28px;"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Text Column -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs sm:text-sm font-medium">
+                        <i class="fa-solid fa-shield-halved text-blue-400"></i>
+                        <span>ពិនិត្យបញ្ហាម៉ាស៊ីនដោយឥតគិតថ្លៃ • ធានាគុណភាពគ្រឿងបន្លាស់សុទ្ធ</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-bold leading-tight tracking-tight">
+                        សេវាកម្មជួសជុលកុំព្យូទ័រ <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">រហ័ស ទំនុកចិត្ត និងមានជំនាញច្បាស់លាស់</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        យើងខ្ញុំមានក្រុមអ្នកបច្ចេកទេសជំនាញខ្ពស់ រួចរាល់ក្នុងការដោះស្រាយគ្រប់បញ្ហា Laptop និង Desktop របស់លោកអ្នក ទាំងផ្នែករឹង (Hardware) និងផ្នែកទន់ (Software) ប្រកបដោយភាពស្មោះត្រង់ និងតម្លៃសមរម្យ។
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="openBookingModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-7 py-4 rounded-xl shadow-lg shadow-blue-600/30 transition-all active:scale-95 text-base">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            <span>កក់សេវាកម្មឥឡូវនេះ</span>
+                        </button>
+                        <a href="#tools" onclick="switchToolTab('estimator')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-7 py-4 rounded-xl backdrop-blur-sm transition-all text-base">
+                            <i class="fa-solid fa-calculator text-blue-400"></i>
+                            <span>ពិនិត្យតម្លៃ</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-white">៥,០០០+</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">ម៉ាស៊ីនបានជួសជុល</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-blue-400">៩៩%</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">អតិថិជនពេញចិត្ត</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-white">៣-១២ ខែ</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">ការធានាលើសេវាកម្ម</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Tech Illustration Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <div class="bg-gradient-to-br from-slate-800/90 to-navy-900/90 border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-md">
+                            <!-- Top Status Bar -->
+                            <div class="flex items-center justify-between pb-5 border-b border-slate-700/70">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <span class="text-xs font-mono text-blue-300 bg-blue-500/10 px-3 py-1 rounded-full">TechFix Diagnostic v4.2</span>
+                            </div>
+
+                            <!-- Central Graphic -->
+                            <div class="py-8 flex flex-col items-center text-center">
+                                <div class="relative w-28 h-28 rounded-2xl bg-blue-600/20 border border-blue-400/30 flex items-center justify-center mb-5">
+                                    <i class="fa-solid fa-microchip text-5xl text-blue-400"></i>
+                                    <div class="absolute -bottom-3 -right-3 w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center shadow-lg">
+                                        <i class="fa-solid fa-check text-lg"></i>
+                                    </div>
+                                </div>
+                                <h3 class="text-lg font-bold text-white">ប្រព័ន្ធពិនិត្យសុខភាពកុំព្យូទ័រ</h3>
+                                <p class="text-xs text-slate-400 mt-1">វិភាគបញ្ហា CPU, RAM, SSD និង Motherboard យ៉ាងលម្អិត</p>
+                            </div>
+
+                            <!-- Mini Live Diagnostics -->
+                            <div class="space-y-3 bg-navy-950/70 p-4 rounded-2xl border border-slate-800">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-slate-300 flex items-center gap-2"><i class="fa-solid fa-temperature-three-quarters text-blue-400"></i> សីតុណ្ហភាព CPU</span>
+                                    <span class="text-emerald-400 font-semibold">42°C (ល្អប្រសើរ)</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-500 h-full w-4/5 rounded-full"></div>
+                                </div>
+                                <div class="flex items-center justify-between text-xs pt-1">
+                                    <span class="text-slate-300 flex items-center gap-2"><i class="fa-solid fa-bolt text-amber-400"></i> ល្បឿនដំណើរការ SSD</span>
+                                    <span class="text-blue-400 font-semibold">3,500 MB/s</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="services" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-blue-600 font-semibold text-sm uppercase tracking-wider">សេវាកម្មជំនាញ</span>
+            <h2 class="text-2xl sm:text-4xl font-bold text-navy-900 mt-2">សេវាកម្មរបស់យើង</h2>
+            <p class="text-slate-600 mt-3 text-base leading-relaxed">
+                យើងផ្តល់ជូននូវសេវាកម្មថែទាំ និងជួសជុលកុំព្យូទ័រគ្រប់ប្រភេទ ជាមួយឧបករណ៍ទំនើប និងគ្រឿងបន្លាស់មានគុណភាពខ្ពស់។
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Service 1: Hardware Repair -->
+            <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-2.5">ជួសជុលផ្នែករឹង (Hardware Repair)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        ជួសជុល និងផ្លាស់ប្តូរអេក្រង់បែក ឃីប៊តខូច ថ្មកុំព្យូទ័រសាកមិនចូល រន្ធសាកភ្លើង និងជួសជុលបន្ទះ Motherboard គ្រប់ម៉ូដែល។
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm">
+                    <span class="font-semibold text-blue-600">ចាប់ពី $15 ឡើងទៅ</span>
+                    <button onclick="openBookingModal('ជួសជុលផ្នែករឹង (Hardware)')" class="text-slate-700 hover:text-blue-600 font-medium inline-flex items-center gap-1">
+                        កក់សេវា <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Service 2: Software & OS -->
+            <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-brands fa-windows"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-2.5">ដំឡើងកម្មវិធី និង Windows</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        ឈូសដំឡើង Windows 10/11, macOS, កម្មវិធីការិយាល័យ (Office), កម្មវិធីឌីហ្សាញ (Adobe, AutoCAD) និងកម្ចាត់មេរោគគ្រប់ប្រភេទ។
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm">
+                    <span class="font-semibold text-blue-600">តម្លៃ $5 - $10</span>
+                    <button onclick="openBookingModal('ដំឡើងកម្មវិធី និង Windows')" class="text-slate-700 hover:text-blue-600 font-medium inline-flex items-center gap-1">
+                        កក់សេវា <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Service 3: Deep Cleaning & Thermal Paste -->
+            <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-fan"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-2.5">សម្អាត និងប្តូរស៊ីលីកូន</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        សម្អាតធូលីដីខាងក្នុងម៉ាស៊ីន កង្ហារបញ្ចេញកម្ដៅ និងប្តូរស៊ីលីកូនត្រជាក់ (Thermal Paste) គុណភាពខ្ពស់ កាត់បន្ថយការឡើងកម្ដៅ និងសំឡេងរំខាន។
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm">
+                    <span class="font-semibold text-blue-600">តម្លៃ $8 - $15</span>
+                    <button onclick="openBookingModal('សម្អាត និងប្តូរស៊ីលីកូន')" class="text-slate-700 hover:text-blue-600 font-medium inline-flex items-center gap-1">
+                        កក់សេវា <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Service 4: RAM & SSD Upgrades -->
+            <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-2.5">ដំឡើងកម្លាំងម៉ាស៊ីន (Upgrade)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        បន្ថែម RAM និងផ្លាស់ប្តូរ Hard Disk ចាស់មកប្រើ SSD NVMe ល្បឿនលឿន ជួយឱ្យកុំព្យូទ័រដើរលឿនជាងមុនរហូតដល់ ៥ ដង ដោយរក្សាទិន្នន័យដើម។
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm">
+                    <span class="font-semibold text-blue-600">ចាប់ពី $20 ឡើងទៅ</span>
+                    <button onclick="openBookingModal('ដំឡើងកម្លាំងម៉ាស៊ីន (RAM & SSD)')" class="text-slate-700 hover:text-blue-600 font-medium inline-flex items-center gap-1">
+                        កក់សេវា <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Service 5: Data Recovery -->
+            <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-2.5">សង្គ្រោះទិន្នន័យ (Data Recovery)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        សង្គ្រោះឯកសារសំខាន់ៗ រូបភាព និងវីដេអូ ដែលច្រឡំលុប Format ខូច HDD/SSD ឬ USB Flash ដោយរក្សាការសម្ងាត់ជូនអតិថិជន ១០០%។
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm">
+                    <span class="font-semibold text-blue-600">ចាប់ពី $25 ឡើងទៅ</span>
+                    <button onclick="openBookingModal('សង្គ្រោះទិន្នន័យ (Data Recovery)')" class="text-slate-700 hover:text-blue-600 font-medium inline-flex items-center gap-1">
+                        កក់សេវា <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Service 6: On-Site Support -->
+            <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-2.5">សេវាជួសជុលដល់ទីកន្លែង</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                        សេវាកម្មចុះជួសជុលដល់គេហដ្ឋាន ការិយាល័យ ឬក្រុមហ៊ុនរបស់លោកអ្នកផ្ទាល់នៅរាជធានីភ្នំពេញ រហ័សទាន់ចិត្ត មិនបាច់ចំណាយពេលធ្វើដំណើរ។
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-sm">
+                    <span class="font-semibold text-blue-600">បន្ថែមត្រឹម $3 - $5</span>
+                    <button onclick="openBookingModal('សេវាជួសជុលដល់ទីកន្លែង (On-site)')" class="text-slate-700 hover:text-blue-600 font-medium inline-flex items-center gap-1">
+                        កក់សេវា <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE TRACKER & PRICE ESTIMATOR ==================== -->
+    <section id="tools" class="py-16 sm:py-24 bg-slate-100/80 border-y border-slate-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-blue-600 font-semibold text-sm uppercase tracking-wider">ឧបករណ៍ជំនួយអតិថិជន</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-navy-900 mt-2">តាមដានការជួសជុល និងប៉ាន់ស្មានតម្លៃ</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    ពិនិត្យស្ថានភាពកុំព្យូទ័រដែលកំពុងជួសជុល ឬគណនាតម្លៃសេវាប៉ាន់ស្មានជាមុនបានយ៉ាងងាយស្រួល។
+                </p>
+            </div>
+
+            <!-- Interactive Card Container -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden">
+                <!-- Tabs Header -->
+                <div class="grid grid-cols-2 bg-slate-100 p-1.5 border-b border-slate-200">
+                    <button id="tab-tracker-btn" onclick="switchToolTab('tracker')" class="py-3.5 px-4 rounded-2xl text-sm sm:text-base font-bold flex items-center justify-center gap-2 transition-all bg-white text-blue-600 shadow-sm">
+                        <i class="fa-solid fa-magnifying-glass-location"></i>
+                        <span>តាមដានការជួសជុល</span>
+                    </button>
+                    <button id="tab-estimator-btn" onclick="switchToolTab('estimator')" class="py-3.5 px-4 rounded-2xl text-sm sm:text-base font-bold flex items-center justify-center gap-2 transition-all text-slate-600 hover:text-navy-900">
+                        <i class="fa-solid fa-tags"></i>
+                        <span>ប៉ាន់ស្មានតម្លៃសេវា</span>
+                    </button>
+                </div>
+
+                <!-- TAB 1: REPAIR TRACKER -->
+                <div id="panel-tracker" class="p-6 sm:p-10">
+                    <div class="max-w-xl mx-auto">
+                        <label for="tracking-input" class="block text-sm font-semibold text-navy-900 mb-2">
+                            បញ្ចូលលេខកូដវិក្កយបត្រ (Tracking ID) របស់លោកអ្នក៖
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="tracking-input" placeholder="ឧទាហរណ៍៖ KTF-101 ឬ KTF-102" class="flex-1 px-4 py-3.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-base uppercase font-mono">
+                            <button onclick="trackRepair()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-search"></i>
+                                <span>ពិនិត្យស្ថានភាព</span>
+                            </button>
+                        </div>
+
+                        <!-- Quick Sample Pills -->
+                        <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                            <span>សាកល្បងលេខកូដគំរូ៖</span>
+                            <button onclick="fillAndTrack('KTF-101')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-600 font-mono font-semibold text-slate-700 transition-colors">KTF-101</button>
+                            <button onclick="fillAndTrack('KTF-102')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-600 font-mono font-semibold text-slate-700 transition-colors">KTF-102</button>
+                            <button onclick="fillAndTrack('KTF-103')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-600 font-mono font-semibold text-slate-700 transition-colors">KTF-103</button>
+                        </div>
+
+                        <!-- Tracking Result Box -->
+                        <div id="tracking-result" class="mt-7 hidden"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: QUICK PRICE ESTIMATOR -->
+                <div id="panel-estimator" class="p-6 sm:p-10 hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-5">
+                            <div>
+                                <label for="est-device" class="block text-sm font-semibold text-navy-900 mb-2">១. ជ្រើសរើសប្រភេទឧបករណ៍</label>
+                                <select id="est-device" onchange="calculateEstimate()" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm sm:text-base">
+                                    <option value="laptop">កុំព្យូទ័រយួរដៃ (Windows Laptop)</option>
+                                    <option value="macbook">MacBook Air / MacBook Pro</option>
+                                    <option value="desktop">កុំព្យូទ័រលើតុ (Desktop PC / Gaming)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="est-issue" class="block text-sm font-semibold text-navy-900 mb-2">២. ជ្រើសរើសបញ្ហា ឬសេវាកម្ម</label>
+                                <select id="est-issue" onchange="calculateEstimate()" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm sm:text-base">
+                                    <option value="os">ឈូសដំឡើង Windows / macOS និងកម្មវិធី</option>
+                                    <option value="clean">សម្អាតធូលីខាងក្នុង និងប្តូរស៊ីលីកូនត្រជាក់</option>
+                                    <option value="ssd">ប្តូរ SSD 256GB / 512GB + ដំឡើងប្រព័ន្ធ</option>
+                                    <option value="ram">បន្ថែម RAM 8GB / 16GB</option>
+                                    <option value="battery">ផ្លាស់ប្តូរថ្មកុំព្យូទ័រ (Battery Replacement)</option>
+                                    <option value="screen">ផ្លាស់ប្តូរអេក្រង់ថ្មី (Screen Replacement)</option>
+                                    <option value="motherboard">ជួសជុលបន្ទះ Motherboard / IC ភ្លើង</option>
+                                    <option value="data">សង្គ្រោះទិន្នន័យ (Data Recovery)</option>
+                                </select>
+                            </div>
+
+                            <div class="flex items-center gap-3 pt-1">
+                                <input type="checkbox" id="est-onsite" onchange="calculateEstimate()" class="w-5 h-5 rounded text-blue-600 focus:ring-blue-500 border-slate-300">
+                                <label for="est-onsite" class="text-sm font-medium text-slate-700 cursor-pointer">
+                                    ត្រូវការសេវាទៅជួសជុលដល់ទីកន្លែង (+ $4.00)
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price Result Display Card -->
+                        <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-6 sm:p-8 shadow-lg border border-slate-700">
+                            <div class="flex items-center justify-between text-xs text-blue-300 uppercase tracking-wider font-semibold mb-3">
+                                <span>តម្លៃប៉ាន់ស្មានបឋម</span>
+                                <span class="bg-blue-500/20 px-2.5 py-1 rounded-full">ពិនិត្យបញ្ហាឥតគិតថ្លៃ</span>
+                            </div>
+                            
+                            <div id="est-price-usd" class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                                $5 - $10
+                            </div>
+                            <div id="est-price-khr" class="text-base sm:text-lg font-medium text-cyan-300 mt-1">
+                                ប្រហែល 20,000៛ - 40,000៛
+                            </div>
+
+                            <div class="my-5 border-t border-slate-700/80 pt-4 space-y-2 text-xs sm:text-sm text-slate-300">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-clock text-blue-400"></i>
+                                    <span id="est-duration">រយៈពេលជួសជុល៖ ៤៥ នាទី - ១ ម៉ោង</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-shield-check text-emerald-400"></i>
+                                    <span id="est-warranty">ការធានា៖ ធានាលើកម្មវិធី ៣០ ថ្ងៃ</span>
+                                </div>
+                            </div>
+
+                            <button onclick="bookFromEstimator()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3.5 px-5 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 text-sm sm:text-base">
+                                <i class="fa-regular fa-calendar-check"></i>
+                                <span>កក់សេវាកម្មនេះឥឡូវនេះ</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== OUR TEAM SECTION ==================== -->
+    <section id="team" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-blue-600 font-semibold text-sm uppercase tracking-wider">ក្រុមអ្នកបច្ចេកទេស</span>
+            <h2 class="text-2xl sm:text-4xl font-bold text-navy-900 mt-2">ក្រុមការងារជំនាញរបស់យើង</h2>
+            <p class="text-slate-600 mt-3 text-base leading-relaxed">
+                ជួបជាមួយក្រុមជាងជួសជុលកុំព្យូទ័រដែលមានបទពិសោធន៍ច្រើនឆ្នាំ រួសរាយរាក់ទាក់ និងយកចិត្តទុកដាក់ខ្ពស់ចំពោះឧបករណ៍របស់លោកអ្នក។
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+            <!-- Technician 1 -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-lg transition-all group">
+                <div class="h-48 bg-gradient-to-br from-navy-900 to-blue-800 flex flex-col items-center justify-center relative p-4">
+                    <div class="w-24 h-24 rounded-full bg-white/15 border-2 border-white/40 flex items-center justify-center text-white text-3xl font-bold shadow-inner">
+                        ស.វ
+                    </div>
+                    <span class="mt-3 px-3 py-1 rounded-full bg-blue-500/30 border border-blue-300/30 text-white text-xs font-medium">
+                        បទពិសោធន៍ ៩ ឆ្នាំ
+                    </span>
+                </div>
+                <div class="p-6 text-center">
+                    <h3 class="text-lg font-bold text-navy-900">លោក សុខ វិបុល</h3>
+                    <p class="text-sm font-semibold text-blue-600 mt-0.5">ប្រធានផ្នែកជួសជុល Motherboard</p>
+                    <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                        ជំនាញឯកទេសជួសជុលបន្ទះ Motherboard, MacBook Logic Board និងប្រព័ន្ធសៀគ្វីភ្លើងកម្រិតខ្ពស់។
+                    </p>
+                </div>
+            </div>
+
+            <!-- Technician 2 -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-lg transition-all group">
+                <div class="h-48 bg-gradient-to-br from-slate-800 to-indigo-900 flex flex-col items-center justify-center relative p-4">
+                    <div class="w-24 h-24 rounded-full bg-white/15 border-2 border-white/40 flex items-center justify-center text-white text-3xl font-bold shadow-inner">
+                        ច.ដ
+                    </div>
+                    <span class="mt-3 px-3 py-1 rounded-full bg-indigo-500/30 border border-indigo-300/30 text-white text-xs font-medium">
+                        បទពិសោធន៍ ៧ ឆ្នាំ
+                    </span>
+                </div>
+                <div class="p-6 text-center">
+                    <h3 class="text-lg font-bold text-navy-900">កញ្ញា ចាន់ ដារី</h3>
+                    <p class="text-sm font-semibold text-blue-600 mt-0.5">អ្នកជំនាញ Software & សង្គ្រោះទិន្នន័យ</p>
+                    <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                        ជំនាញដំឡើងប្រព័ន្ធប្រតិបត្តិការ Windows/macOS, កម្មវិធីក្រាហ្វិក និងសង្គ្រោះទិន្នន័យសំខាន់ៗ។
+                    </p>
+                </div>
+            </div>
+
+            <!-- Technician 3 -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-lg transition-all group">
+                <div class="h-48 bg-gradient-to-br from-navy-900 to-cyan-800 flex flex-col items-center justify-center relative p-4">
+                    <div class="w-24 h-24 rounded-full bg-white/15 border-2 border-white/40 flex items-center justify-center text-white text-3xl font-bold shadow-inner">
+                        ក.រ
+                    </div>
+                    <span class="mt-3 px-3 py-1 rounded-full bg-cyan-500/30 border border-cyan-300/30 text-white text-xs font-medium">
+                        បទពិសោធន៍ ៦ ឆ្នាំ
+                    </span>
+                </div>
+                <div class="p-6 text-center">
+                    <h3 class="text-lg font-bold text-navy-900">លោក កែវ រតនា</h3>
+                    <p class="text-sm font-semibold text-blue-600 mt-0.5">អ្នកជំនាញដំឡើង PC & Upgrade</p>
+                    <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                        ជំនាញរៀបចំដំឡើងម៉ាស៊ីន Gaming PC, Workstation, ដំឡើង SSD/RAM និងប្រព័ន្ធបញ្ចេញកម្ដៅ។
+                    </p>
+                </div>
+            </div>
+
+            <!-- Technician 4 -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-lg transition-all group">
+                <div class="h-48 bg-gradient-to-br from-slate-800 to-blue-900 flex flex-col items-center justify-center relative p-4">
+                    <div class="w-24 h-24 rounded-full bg-white/15 border-2 border-white/40 flex items-center justify-center text-white text-3xl font-bold shadow-inner">
+                        ហ.ប
+                    </div>
+                    <span class="mt-3 px-3 py-1 rounded-full bg-blue-500/30 border border-blue-300/30 text-white text-xs font-medium">
+                        បទពិសោធន៍ ៥ ឆ្នាំ
+                    </span>
+                </div>
+                <div class="p-6 text-center">
+                    <h3 class="text-lg font-bold text-navy-900">លោក ហេង បញ្ញា</h3>
+                    <p class="text-sm font-semibold text-blue-600 mt-0.5">ប្រធានក្រុមសេវាដល់ទីកន្លែង (On-site)</p>
+                    <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                        ទទួលបន្ទុកចុះជួសជុលដល់គេហដ្ឋាន និងរៀបចំបណ្ដាញ Network តាមការិយាល័យក្រុមហ៊ុននានា។
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CALL TO ACTION BANNER ==================== -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="bg-gradient-to-r from-blue-600 to-navy-900 rounded-3xl p-8 sm:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl">
+            <div class="text-center lg:text-left max-w-2xl">
+                <h2 class="text-2xl sm:text-3xl font-bold">កុំព្យូទ័ររបស់អ្នកមានបញ្ហាមែនទេ?</h2>
+                <p class="text-blue-100 mt-2 text-sm sm:text-base">
+                    ទាក់ទងមកកាន់ក្រុមការងារ Khmer TechFix ថ្ងៃនេះ ដើម្បីទទួលបានការប្រឹក្សា និងពិនិត្យម៉ាស៊ីនដោយឥតគិតថ្លៃ!
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                <button onclick="openBookingModal()" class="bg-white text-navy-900 hover:bg-blue-50 font-bold px-7 py-4 rounded-xl shadow-lg transition-all text-center">
+                    ណាត់ជួបជួសជុលឥឡូវនេះ
+                </button>
+                <a href="tel:012345678" class="bg-navy-950/50 hover:bg-navy-950/80 border border-white/20 text-white font-semibold px-6 py-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>012 345 678</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-950 text-slate-300 pt-16 pb-8 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <!-- Col 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-laptop-medical text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">Khmer TechFix</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        មជ្ឈមណ្ឌលជួសជុលកុំព្យូទ័រ Laptop និង Desktop ឈានមុខគេនៅកម្ពុជា ប្រកបដោយវិជ្ជាជីវៈ ភាពស្មោះត្រង់ និងទំនុកចិត្តខ្ពស់។
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-sky-500 text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-telegram text-lg"></i>
+                        </a>
+                        <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-blue-600 text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-facebook-f text-lg"></i>
+                        </a>
+                        <a href="tel:012345678" aria-label="Phone" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-emerald-600 text-white flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-phone text-base"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">តំណភ្ជាប់រហ័ស</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-blue-400 transition-colors">ទំព័រដើម</a></li>
+                        <li><a href="#services" class="hover:text-blue-400 transition-colors">សេវាកម្មរបស់យើង</a></li>
+                        <li><a href="#tools" onclick="switchToolTab('estimator')" class="hover:text-blue-400 transition-colors">តារាងប៉ាន់ស្មានតម្លៃ</a></li>
+                        <li><a href="#tools" onclick="switchToolTab('tracker')" class="hover:text-blue-400 transition-colors">តាមដានការជួសជុល</a></li>
+                        <li><a href="#team" class="hover:text-blue-400 transition-colors">ក្រុមការងារជំនាញ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Working Hours -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">ម៉ោងធ្វើការ</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex justify-between">
+                            <span>ចន្ទ - សុក្រ៖</span>
+                            <span class="text-white font-medium">8:00 ព្រឹក - 7:00 ល្ងាច</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>សៅរ៍ - អាទិត្យ៖</span>
+                            <span class="text-white font-medium">8:30 ព្រឹក - 5:30 ល្ងាច</span>
+                        </li>
+                        <li class="pt-2 text-xs text-emerald-400 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            បើកបម្រើសេវាកម្មរៀងរាល់ថ្ងៃ
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Contact & Address -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">ទីតាំង និងទំនាក់ទំនង</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-blue-400 mt-1"></i>
+                            <span>ផ្ទះលេខ 128 ផ្លូវកម្ពុជាក្រោម (128) សង្កាត់មិត្តភាព ខណ្ឌ៧មករា រាជធានីភ្នំពេញ</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-blue-400"></i>
+                            <span>012 345 678 / 096 987 6543</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-telegram text-blue-400"></i>
+                            <span>@KhmerTechFix_Support</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 Khmer TechFix - ក្រុមការងារជួសជុលកុំព្យូទ័រ។ រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+                <p>រចនាឡើងសម្រាប់ផ្តល់ភាពងាយស្រួលជូនអតិថិជននៅកម្ពុជា</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOOKING MODAL ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-8 animate-[fadeIn_0.2s_ease-out]">
+            <!-- Modal Header -->
+            <div class="bg-navy-900 text-white px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold">ទម្រង់ណាត់ជួបជួសជុល</h3>
+                        <p class="text-xs text-slate-300">បំពេញព័ត៌មានខាងក្រោមដើម្បីទទួលបានលេខកូដតាមដាន</p>
+                    </div>
+                </div>
+                <button onclick="closeBookingModal()" aria-label="បិទ" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Booking Form View -->
+            <form id="booking-form" onsubmit="submitBooking(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-navy-900 mb-1.5">ឈ្មោះអតិថិជន *</label>
+                        <input type="text" id="book-name" required placeholder="ឧ. សុខ ដារ៉ា" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-navy-900 mb-1.5">លេខទូរស័ព្ទ / Telegram *</label>
+                        <input type="tel" id="book-phone" required placeholder="ឧ. 012 345 678" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-navy-900 mb-1.5">ម៉ាក និងម៉ូដែលកុំព្យូទ័រ *</label>
+                    <input type="text" id="book-device" required placeholder="ឧ. Dell XPS 13, MacBook Pro M1, Asus ROG..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-navy-900 mb-1.5">ប្រភេទសេវាកម្ម</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="serviceType" value="យកមកហាងផ្ទាល់ (Drop-off)" checked class="peer sr-only">
+                            <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50 text-center transition-all">
+                                <i class="fa-solid fa-store text-blue-600 block mb-1"></i>
+                                <span class="text-xs font-semibold text-navy-900">យកមកហាងផ្ទាល់</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="serviceType" value="ជួសជុលដល់ទីកន្លែង (On-site)" class="peer sr-only">
+                            <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50 text-center transition-all">
+                                <i class="fa-solid fa-truck-fast text-blue-600 block mb-1"></i>
+                                <span class="text-xs font-semibold text-navy-900">ជួសជុលដល់ទីកន្លែង</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-navy-900 mb-1.5">ពិពណ៌នាអំពីបញ្ហាកុំព្យូទ័រ *</label>
+                    <textarea id="book-issue" rows="3" required placeholder="សូមសរសេរអំពីអាការៈ ឬបញ្ហាដែលកំពុងជួបប្រទះ..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 text-sm"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeBookingModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
+                        បោះបង់
+                    </button>
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 rounded-xl shadow-md transition-all text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>បញ្ជូនការណាត់ជួប</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Instant Confirmation Ticket View (Hidden initially) -->
+            <div id="booking-ticket" class="hidden p-6 sm:p-8 text-center">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h4 class="text-xl font-bold text-navy-900">ការណាត់ជួបទទួលបានជោគជ័យ!</h4>
+                <p class="text-sm text-slate-600 mt-1">ក្រុមការងារយើងនឹងទាក់ទងទៅលោកអ្នកតាម Telegram ឬទូរស័ព្ទក្នុងពេលឆាប់ៗ។</p>
+
+                <!-- Ticket Box -->
+                <div class="my-6 bg-slate-50 border-2 border-dashed border-blue-300 rounded-2xl p-5 text-left space-y-2.5">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                        <span class="text-xs text-slate-500">លេខកូដតាមដាន (Tracking ID)៖</span>
+                        <div class="flex items-center gap-2">
+                            <span id="ticket-id" class="font-mono font-bold text-lg text-blue-600">KTF-888</span>
+                            <button onclick="copyTrackingCode()" title="ចម្លងលេខកូដ" class="p-1.5 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-700 text-xs">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between text-xs sm:text-sm">
+                        <span class="text-slate-500">អតិថិជន៖</span>
+                        <span id="ticket-name" class="font-semibold text-navy-900"></span>
+                    </div>
+                    <div class="flex justify-between text-xs sm:text-sm">
+                        <span class="text-slate-500">ឧបករណ៍៖</span>
+                        <span id="ticket-device" class="font-semibold text-navy-900"></span>
+                    </div>
+                    <div class="flex justify-between text-xs sm:text-sm">
+                        <span class="text-slate-500">ប្រភេទសេវា៖</span>
+                        <span id="ticket-type" class="font-semibold text-blue-600"></span>
+                    </div>
+                </div>
+
+                <div id="copy-toast" class="hidden text-xs font-medium text-emerald-600 mb-3">
+                    <i class="fa-solid fa-check"></i> បានចម្លងលេខកូដរួចរាល់!
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button onclick="trackNewlyBooked()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-xl text-sm transition-colors">
+                        តាមដានស្ថានភាពឥឡូវនេះ
+                    </button>
+                    <button onclick="closeBookingModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 px-4 rounded-xl text-sm transition-colors">
+                        បិទផ្ទាំងនេះ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Sample Repair Database (stored in memory + updated when user submits a new booking)
+        const repairDatabase = {
+            "KTF-101": {
+                id: "KTF-101",
+                customer: "លោក សុខ ចាន់ណា",
+                device: "Dell Latitude 7420",
+                issue: "ប្តូរអេក្រង់ថ្មី និងសម្អាតធូលី",
+                technician: "លោក សុខ វិបុល",
+                step: 3, // 1: Received, 2: Diagnosing/Repairing, 3: Testing, 4: Ready for Pickup
+                statusText: "កំពុងធ្វើតេស្តគុណភាពចុងក្រោយ",
+                eta: "រួចរាល់នៅម៉ោង 4:30 ល្ងាចថ្ងៃនេះ",
+                cost: "$65.00"
+            },
+            "KTF-102": {
+                id: "KTF-102",
+                customer: "កញ្ញា លី ស្រីនាង",
+                device: "MacBook Air M1",
+                issue: "ប្តូរថ្មថ្មី និងប្តូរស៊ីលីកូនត្រជាក់",
+                technician: "លោក ហេង បញ្ញា",
+                step: 4,
+                statusText: "ជួសជុលរួចរាល់ 100% (អាចមកទទួលយកបាន)",
+                eta: "រួចរាល់ហើយ",
+                cost: "$55.00"
+            },
+            "KTF-103": {
+                id: "KTF-103",
+                customer: "លោក វណ្ណា ពិសិដ្ឋ",
+                device: "Asus ROG Strix G15",
+                issue: "ដំឡើង SSD 1TB និងឈូស Windows 11",
+                technician: "លោក កែវ រតនា",
+                step: 2,
+                statusText: "កំពុងដំណើរការជួសជុល និងដំឡើងកម្មវិធី",
+                eta: "ប្រហែល ១ ម៉ោងទៀត",
+                cost: "$78.00"
+            }
+        };
+
+        // Price Estimator Lookup Table
+        const priceMatrix = {
+            os: {
+                usd: [5, 10],
+                duration: "៤៥ នាទី - ១ ម៉ោង",
+                warranty: "ធានាលើកម្មវិធី ៣០ ថ្ងៃ"
+            },
+            clean: {
+                usd: [8, 15],
+                duration: "១ ម៉ោង",
+                warranty: "ធានាសីតុណ្ហភាពត្រជាក់ ៣ ខែ"
+            },
+            ssd: {
+                usd: [25, 65],
+                duration: "១ - ២ ម៉ោង",
+                warranty: "ធានាគ្រឿងបន្លាស់ ១២ ខែ"
+            },
+            ram: {
+                usd: [20, 50],
+                duration: "៣០ នាទី",
+                warranty: "ធានាគ្រឿងបន្លាស់ ១២ ខែ"
+            },
+            battery: {
+                usd: [30, 75],
+                duration: "១ ម៉ោង",
+                warranty: "ធានាថ្មថ្មី ៦ ខែ"
+            },
+            screen: {
+                usd: [45, 160],
+                duration: "១ - ៣ ម៉ោង",
+                warranty: "ធានាអេក្រង់ថ្មី ៦ ខែ"
+            },
+            motherboard: {
+                usd: [25, 90],
+                duration: "១ - ២ ថ្ងៃ",
+                warranty: "ធានាលើការជួសជុល ៣ ខែ"
+            },
+            data: {
+                usd: [25, 80],
+                duration: "៣ - ២៤ ម៉ោង",
+                warranty: "ធានាសុវត្ថិភាព និងការសម្ងាត់ ១០០%"
+            }
+        };
+
+        let lastGeneratedId = "";
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Switch Tabs between Repair Tracker and Price Estimator
+        function switchToolTab(tabName) {
+            const trackerBtn = document.getElementById('tab-tracker-btn');
+            const estimatorBtn = document.getElementById('tab-estimator-btn');
+            const trackerPanel = document.getElementById('panel-tracker');
+            const estimatorPanel = document.getElementById('panel-estimator');
+
+            if (tabName === 'tracker') {
+                trackerBtn.className = "py-3.5 px-4 rounded-2xl text-sm sm:text-base font-bold flex items-center justify-center gap-2 transition-all bg-white text-blue-600 shadow-sm";
+                estimatorBtn.className = "py-3.5 px-4 rounded-2xl text-sm sm:text-base font-bold flex items-center justify-center gap-2 transition-all text-slate-600 hover:text-navy-900";
+                trackerPanel.classList.remove('hidden');
+                estimatorPanel.classList.add('hidden');
+            } else {
+                estimatorBtn.className = "py-3.5 px-4 rounded-2xl text-sm sm:text-base font-bold flex items-center justify-center gap-2 transition-all bg-white text-blue-600 shadow-sm";
+                trackerBtn.className = "py-3.5 px-4 rounded-2xl text-sm sm:text-base font-bold flex items-center justify-center gap-2 transition-all text-slate-600 hover:text-navy-900";
+                estimatorPanel.classList.remove('hidden');
+                trackerPanel.classList.add('hidden');
+                calculateEstimate();
+            }
+        }
+
+        // Fill sample code and trigger tracking
+        function fillAndTrack(code) {
+            document.getElementById('tracking-input').value = code;
+            trackRepair();
+        }
+
+        // Track Repair Function
+        function trackRepair() {
+            const rawInput = document.getElementById('tracking-input').value.trim().toUpperCase();
+            const resultContainer = document.getElementById('tracking-result');
+            resultContainer.classList.remove('hidden');
+
+            if (!rawInput) {
+                resultContainer.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-sm flex items-center gap-3">
+                        <i class="fa-solid fa-circle-exclamation text-lg"></i>
+                        <span>សូមបញ្ចូលលេខកូដវិក្កយបត្រជាមុនសិន (ឧទាហរណ៍៖ KTF-101)។</span>
+                    </div>
+                `;
+                return;
+            }
+
+            const record = repairDatabase[rawInput];
+
+            if (!record) {
+                resultContainer.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-3">
+                        <i class="fa-solid fa-triangle-exclamation text-lg mt-0.5"></i>
+                        <div>
+                            <p class="font-bold">រកមិនឃើញលេខកូដ "${rawInput}" ក្នុងប្រព័ន្ធទេ!</p>
+                            <p class="text-xs mt-1 text-rose-600">សូមពិនិត្យលេខកូដឡើងវិញ ឬសាកល្បងលេខកូដគំរូ KTF-101, KTF-102។</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const steps = [
+                { num: 1, label: "ទទួលម៉ាស៊ីន" },
+                { num: 2, label: "កំពុងជួសជុល" },
+                { num: 3, label: "ធ្វើតេស្តគុណភាព" },
+                { num: 4, label: "រួចរាល់" }
+            ];
+
+            const progressWidth = ((record.step - 1) / 3) * 100;
+
+            let stepsHtml = steps.map(s => {
+                const isDone = s.num <= record.step;
+                const circleClass = isDone ? "bg-blue-600 text-white border-blue-600" : "bg-white text-slate-400 border-slate-300";
+                const labelClass = isDone ? "text-navy-900 font-semibold" : "text-slate-400";
+                return `
+                    <div class="flex flex-col items-center relative z-10">
+                        <div class="w-8 h-8 rounded-full border-2 ${circleClass} flex items-center justify-center text-xs font-bold transition-all">
+                            ${s.num < record.step ? '<i class="fa-solid fa-check"></i>' : s.num}
+                        </div>
+                        <span class="text-[11px] sm:text-xs mt-1.5 text-center ${labelClass}">${s.label}</span>
+                    </div>
+                `;
+            }).join('');
+
+            resultContainer.innerHTML = `
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
+                        <div>
+                            <span class="text-xs font-mono font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">${record.id}</span>
+                            <h4 class="text-base sm:text-lg font-bold text-navy-900 mt-1.5">${record.device}</h4>
+                            <p class="text-xs text-slate-500">អតិថិជន៖ ${record.customer}</p>
+                        </div>
+                        <div class="text-left sm:text-right">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold ${record.step === 4 ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}">
+                                ${record.statusText}
+                            </span>
+                            <p class="text-xs text-slate-500 mt-1.5">តម្លៃប៉ាន់ស្មាន៖ <strong class="text-navy-900">${record.cost}</strong></p>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="relative pt-2 pb-1">
+                        <div class="absolute top-6 left-6 right-6 h-1 bg-slate-200 rounded-full">
+                            <div class="h-full bg-blue-600 rounded-full transition-all duration-500" style="width: ${progressWidth}%"></div>
+                        </div>
+                        <div class="grid grid-cols-4 gap-1">
+                            ${stepsHtml}
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        <div><span class="text-slate-500">បញ្ហា៖</span> <span class="font-medium text-navy-900">${record.issue}</span></div>
+                        <div><span class="text-slate-500">ជាងទទួលបន្ទុក៖</span> <span class="font-medium text-navy-900">${record.technician}</span></div>
+                        <div class="sm:col-span-2"><span class="text-slate-500">ពេលវេលារំពឹងទុក៖</span> <span class="font-semibold text-blue-600">${record.eta}</span></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Price Estimator Calculation
+        function calculateEstimate() {
+            const device = document.getElementById('est-device').value;
+            const issue = document.getElementById('est-issue').value;
+            const isOnsite = document.getElementById('est-onsite').checked;
+
+            const base = priceMatrix[issue];
+            // MacBook parts typically cost ~25% more
+            const multiplier = device === 'macbook' ? 1.25 : 1;
+            const onsiteFee = isOnsite ? 4 : 0;
+
+            const minUsd = Math.round(base.usd[0] * multiplier) + onsiteFee;
+            const maxUsd = Math.round(base.usd[1] * multiplier) + onsiteFee;
+
+            const minKhr = (minUsd * 4000).toLocaleString('en-US');
+            const maxKhr = (maxUsd * 4000).toLocaleString('en-US');
+
+            document.getElementById('est-price-usd').textContent = `$${minUsd} - $${maxUsd}`;
+            document.getElementById('est-price-khr').textContent = `ប្រហែល ${minKhr}៛ - ${maxKhr}៛`;
+            document.getElementById('est-duration').textContent = `រយៈពេលជួសជុល៖ ${base.duration}`;
+            document.getElementById('est-warranty').textContent = `ការធានា៖ ${base.warranty}`;
+        }
+
+        // Open Booking Modal from Estimator with Pre-filled Details
+        function bookFromEstimator() {
+            const deviceSelect = document.getElementById('est-device');
+            const issueSelect = document.getElementById('est-issue');
+            const isOnsite = document.getElementById('est-onsite').checked;
+
+            const deviceText = deviceSelect.options[deviceSelect.selectedIndex].text;
+            const issueText = issueSelect.options[issueSelect.selectedIndex].text;
+
+            openBookingModal(issueText, deviceText, isOnsite);
+        }
+
+        // Booking Modal Controls
+        function openBookingModal(prefillIssue = "", prefillDevice = "", isOnsite = false) {
+            const modal = document.getElementById('booking-modal');
+            const form = document.getElementById('booking-form');
+            const ticket = document.getElementById('booking-ticket');
+
+            form.classList.remove('hidden');
+            ticket.classList.add('hidden');
+            document.getElementById('copy-toast').classList.add('hidden');
+
+            if (prefillIssue) {
+                document.getElementById('book-issue').value = prefillIssue;
+            }
+            if (prefillDevice) {
+                document.getElementById('book-device').value = prefillDevice;
+            }
+            if (isOnsite) {
+                const radios = document.getElementsByName('serviceType');
+                radios.forEach(r => {
+                    if (r.value.includes('On-site')) r.checked = true;
+                });
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Handle Booking Form Submission
+        function submitBooking(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('book-name').value.trim();
+            const phone = document.getElementById('book-phone').value.trim();
+            const device = document.getElementById('book-device').value.trim();
+            const issue = document.getElementById('book-issue').value.trim();
+            const serviceType = document.querySelector('input[name="serviceType"]:checked').value;
+
+            // Generate Random 3-digit Tracking Code
+            const randomNum = Math.floor(200 + Math.random() * 799);
+            const trackingCode = `KTF-${randomNum}`;
+            lastGeneratedId = trackingCode;
+
+            // Save to live tracking database so user can immediately track it
+            repairDatabase[trackingCode] = {
+                id: trackingCode,
+                customer: `${name} (${phone})`,
+                device: device,
+                issue: issue,
+                technician: "កំពុងចាត់តាំងអ្នកបច្ចេកទេស",
+                step: 1,
+                statusText: "បានទទួលសំណើណាត់ជួបរួចរាល់",
+                eta: "ក្រុមការងារនឹងទាក់ទងបញ្ជាក់ក្នុងពេល ១៥ នាទី",
+                cost: "ពិនិត្យបញ្ហាជាក់ស្តែងជាមុន"
+            };
+
+            // Populate Ticket
+            document.getElementById('ticket-id').textContent = trackingCode;
+            document.getElementById('ticket-name').textContent = `${name} (${phone})`;
+            document.getElementById('ticket-device').textContent = device;
+            document.getElementById('ticket-type').textContent = serviceType;
+
+            // Switch Modal View to Ticket
+            document.getElementById('booking-form').classList.add('hidden');
+            document.getElementById('booking-ticket').classList.remove('hidden');
+            document.getElementById('booking-form').reset();
+        }
+
+        // Copy Tracking Code using safe execCommand fallback
+        function copyTrackingCode() {
+            const code = document.getElementById('ticket-id').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('hidden');
+        }
+
+        // Jump directly to tracker for the newly booked ticket
+        function trackNewlyBooked() {
+            closeBookingModal();
+            switchToolTab('tracker');
+            document.getElementById('tools').scrollIntoView({ behavior: 'smooth' });
+            fillAndTrack(lastGeneratedId);
+        }
+
+        // Initialize default tracking sample & estimator on load
+        window.addEventListener('DOMContentLoaded', () => {
+            calculateEstimate();
+        });
+    </script>
+</body>
+</html>
