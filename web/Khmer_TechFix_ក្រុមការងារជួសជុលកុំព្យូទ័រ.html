@@ -1042,15 +1042,25 @@
             modal.classList.remove('flex');
         }
 
-        // Handle Booking Form Submission
-        function submitBooking(event) {
+        // Handle Booking Form Submission + Telegram Notification
+        async function submitBooking(event) {
             event.preventDefault();
+
+            // 👇 1. REPLACE THESE TWO VALUES WITH YOUR OWN TELEGRAM DETAILS 👇
+            const TELEGRAM_BOT_TOKEN = "9106915592:AAFpqr1WtH4r7TJh9d7nTJrx5VJjjfwqwQI";
+            const TELEGRAM_CHAT_ID = "-5372963664";
 
             const name = document.getElementById('book-name').value.trim();
             const phone = document.getElementById('book-phone').value.trim();
             const device = document.getElementById('book-device').value.trim();
             const issue = document.getElementById('book-issue').value.trim();
             const serviceType = document.querySelector('input[name="serviceType"]:checked').value;
+
+            // Change submit button to loading state
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>កំពុងបញ្ជូន...</span>`;
 
             // Generate Random 3-digit Tracking Code
             const randomNum = Math.floor(200 + Math.random() * 799);
@@ -1069,6 +1079,38 @@
                 eta: "ក្រុមការងារនឹងទាក់ទងបញ្ជាក់ក្នុងពេល ១៥ នាទី",
                 cost: "ពិនិត្យបញ្ហាជាក់ស្តែងជាមុន"
             };
+
+            // Format the message for Telegram
+            const telegramMessage = `
+🛠️ <b>ការកក់សេវាជួសជុលថ្មី (New Booking)</b>
+━━━━━━━━━━━━━━━━━━
+🆔 <b>លេខកូដ៖</b> <code>${trackingCode}</code>
+👤 <b>អតិថិជន៖</b> ${name}
+📞 <b>ទូរស័ព្ទ/Telegram៖</b> ${phone}
+💻 <b>ឧបករណ៍៖</b> ${device}
+🚚 <b>ប្រភេទសេវា៖</b> ${serviceType}
+📝 <b>បញ្ហា៖</b> ${issue}
+━━━━━━━━━━━━━━━━━━
+            `.trim();
+
+            // Send to Telegram Bot API
+            try {
+                await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: telegramMessage,
+                        parse_mode: "HTML"
+                    })
+                });
+            } catch (error) {
+                console.error("Telegram notification failed:", error);
+            }
+
+            // Reset button state
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnText;
 
             // Populate Ticket
             document.getElementById('ticket-id').textContent = trackingCode;
