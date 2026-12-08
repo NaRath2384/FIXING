@@ -351,27 +351,8 @@
                 </div>
 
                 <!-- TAB 1: REPAIR TRACKER -->
-                <div id="panel-tracker" class="p-6 sm:p-10">
-                    <div class="max-w-xl mx-auto">
-                        <label for="tracking-input" class="block text-sm font-semibold text-navy-900 mb-2">
-                            បញ្ចូលលេខកូដវិក្កយបត្រ (Tracking ID) របស់លោកអ្នក៖
-                        </label>
-                        <div class="flex flex-col sm:flex-row gap-3">
-                            <input type="text" id="tracking-input" placeholder="ឧទាហរណ៍៖ KTF-101 ឬ KTF-102" class="flex-1 px-4 py-3.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent text-base uppercase font-mono">
-                            <button onclick="trackRepair()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-search"></i>
-                                <span>ពិនិត្យស្ថានភាព</span>
-                            </button>
-                        </div>
-
-                        <!-- Quick Sample Pills -->
-                        <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                            <span>សាកល្បងលេខកូដគំរូ៖</span>
-                            <button onclick="fillAndTrack('KTF-101')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-600 font-mono font-semibold text-slate-700 transition-colors">KTF-101</button>
-                            <button onclick="fillAndTrack('KTF-102')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-600 font-mono font-semibold text-slate-700 transition-colors">KTF-102</button>
-                            <button onclick="fillAndTrack('KTF-103')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-600 font-mono font-semibold text-slate-700 transition-colors">KTF-103</button>
-                        </div>
-
+                
+                     
                         <!-- Tracking Result Box -->
                         <div id="tracking-result" class="mt-7 hidden"></div>
                     </div>
@@ -458,7 +439,7 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+        <div class=“grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 max-w-5xl mx-auto”>
             <!-- Technician 1 -->
                        <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-lg transition-all group">
                 <div class="h-48 bg-gradient-to-br from-navy-900 to-blue-700 flex flex-col items-center justify-center relative p-4">
@@ -485,8 +466,9 @@
             <!-- Technician 2 -->
             <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-lg transition-all group">
                 <div class="h-48 bg-gradient-to-br from-slate-800 to-indigo-900 flex flex-col items-center justify-center relative p-4">
-                    <div class="w-24 h-24 rounded-full bg-white/15 border-2 border-white/40 flex items-center justify-center text-white text-3xl font-bold shadow-inner">
-                        YANG
+                    <div class="w-24 h-24 rounded-full border-2 border-white/60 overflow-hidden shadow-lg bg-blue-500">
+                        <img src="photo_2026-12-08_17-35-50.jpg" alt="Yang"
+     class="w-24 h-24 rounded-full border-2 border-white/40 object-cover">
                     </div>
                     <span class="mt-3 px-3 py-1 rounded-full bg-indigo-500/30 border border-indigo-300/30 text-white text-xs font-medium">
                         បទពិសោធន៍ ៧ ឆ្នាំ
@@ -504,8 +486,9 @@
             <!-- Technician 3 -->
             <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-lg transition-all group">
                 <div class="h-48 bg-gradient-to-br from-navy-900 to-cyan-800 flex flex-col items-center justify-center relative p-4">
-                    <div class="w-24 h-24 rounded-full bg-white/15 border-2 border-white/40 flex items-center justify-center text-white text-3xl font-bold shadow-inner">
-                        RONG
+                    <div class="w-24 h-24 rounded-full border-2 border-white/60 overflow-hidden shadow-lg bg-blue-500">
+                        <img src="rong.jpg" alt="Rong"
+     class="w-24 h-24 rounded-full border-2 border-white/40 object-cover">
                     </div>
                     <span class="mt-3 px-3 py-1 rounded-full bg-cyan-500/30 border border-cyan-300/30 text-white text-xs font-medium">
                         បទពិសោធន៍ ៦ ឆ្នាំ
@@ -563,10 +546,10 @@
                         មជ្ឈមណ្ឌលជួសជុលកុំព្យូទ័រ Laptop និង Desktop ឈានមុខគេនៅកម្ពុជា ប្រកបដោយវិជ្ជាជីវៈ ភាពស្មោះត្រង់ និងទំនុកចិត្តខ្ពស់។
                     </p>
                     <div class="flex items-center gap-3 pt-1">
-                        <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-sky-500 text-white flex items-center justify-center transition-colors">
+                        <a href="https://t.me/Chaoyang_SPIL" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-sky-500 text-white flex items-center justify-center transition-colors">
                             <i class="fa-brands fa-telegram text-lg"></i>
                         </a>
-                        <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-blue-600 text-white flex items-center justify-center transition-colors">
+                        <a href="https://web.facebook.com/TxRethx/photos/?_rdc=1&_rdr#" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-blue-600 text-white flex items-center justify-center transition-colors">
                             <i class="fa-brands fa-facebook-f text-lg"></i>
                         </a>
                         <a href="tel:0977592825" aria-label="Phone" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-emerald-600 text-white flex items-center justify-center transition-colors">
@@ -612,22 +595,22 @@
                     <ul class="space-y-3 text-sm text-slate-400">
                         <li class="flex items-start gap-3">
                             <i class="fa-solid fa-location-dot text-blue-400 mt-1"></i>
-                            <span> ផ្លូវ (316) </span>
+                            <span> ផ្លូវ (316)  </span>
                         </li>
                         <li class="flex items-center gap-3">
                             <i class="fa-solid fa-phone text-blue-400"></i>
-                            <span>012 345 678 / 096 987 6543</span>
+                            <span>0977292825 </span>
                         </li>
                         <li class="flex items-center gap-3">
                             <i class="fa-brands fa-telegram text-blue-400"></i>
-                            <span>@Fix_Support</span>
+                            <span>RYR Electronic</span>
                         </li>
                     </ul>
                 </div>
             </div>
 
             <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-                <p>&copy; 2026 Khmer TechFix - ក្រុមការងារជួសជុលកុំព្យូទ័រ។ រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+                <p>&copy; 2026 RYR Electronic - ក្រុមការងារជួសជុលកុំព្យូទ័រ។ រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
                 <p>រចនាឡើងសម្រាប់ផ្តល់ភាពងាយស្រួលជូនអតិថិជននៅកម្ពុជា</p>
             </div>
         </div>
@@ -758,41 +741,7 @@
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
         // Sample Repair Database (stored in memory + updated when user submits a new booking)
-        const repairDatabase = {
-            "KTF-101": {
-                id: "KTF-101",
-                customer: "លោក សុខ ចាន់ណា",
-                device: "Dell Latitude 7420",
-                issue: "ប្តូរអេក្រង់ថ្មី និងសម្អាតធូលី",
-                technician: "លោក សុខ វិបុល",
-                step: 3, // 1: Received, 2: Diagnosing/Repairing, 3: Testing, 4: Ready for Pickup
-                statusText: "កំពុងធ្វើតេស្តគុណភាពចុងក្រោយ",
-                eta: "រួចរាល់នៅម៉ោង 4:30 ល្ងាចថ្ងៃនេះ",
-                cost: "$65.00"
-            },
-            "KTF-102": {
-                id: "KTF-102",
-                customer: "កញ្ញា លី ស្រីនាង",
-                device: "MacBook Air M1",
-                issue: "ប្តូរថ្មថ្មី និងប្តូរស៊ីលីកូនត្រជាក់",
-                technician: "លោក ហេង បញ្ញា",
-                step: 4,
-                statusText: "ជួសជុលរួចរាល់ 100% (អាចមកទទួលយកបាន)",
-                eta: "រួចរាល់ហើយ",
-                cost: "$55.00"
-            },
-            "KTF-103": {
-                id: "KTF-103",
-                customer: "លោក វណ្ណា ពិសិដ្ឋ",
-                device: "Asus ROG Strix G15",
-                issue: "ដំឡើង SSD 1TB និងឈូស Windows 11",
-                technician: "លោក កែវ រតនា",
-                step: 2,
-                statusText: "កំពុងដំណើរការជួសជុល និងដំឡើងកម្មវិធី",
-                eta: "ប្រហែល ១ ម៉ោងទៀត",
-                cost: "$78.00"
-            }
-        };
+       
 
         // Price Estimator Lookup Table
         const priceMatrix = {
@@ -868,100 +817,7 @@
         }
 
         // Fill sample code and trigger tracking
-        function fillAndTrack(code) {
-            document.getElementById('tracking-input').value = code;
-            trackRepair();
-        }
-
-        // Track Repair Function
-        function trackRepair() {
-            const rawInput = document.getElementById('tracking-input').value.trim().toUpperCase();
-            const resultContainer = document.getElementById('tracking-result');
-            resultContainer.classList.remove('hidden');
-
-            if (!rawInput) {
-                resultContainer.innerHTML = `
-                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-sm flex items-center gap-3">
-                        <i class="fa-solid fa-circle-exclamation text-lg"></i>
-                        <span>សូមបញ្ចូលលេខកូដវិក្កយបត្រជាមុនសិន (ឧទាហរណ៍៖ KTF-101)។</span>
-                    </div>
-                `;
-                return;
-            }
-
-            const record = repairDatabase[rawInput];
-
-            if (!record) {
-                resultContainer.innerHTML = `
-                    <div class="p-5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-3">
-                        <i class="fa-solid fa-triangle-exclamation text-lg mt-0.5"></i>
-                        <div>
-                            <p class="font-bold">រកមិនឃើញលេខកូដ "${rawInput}" ក្នុងប្រព័ន្ធទេ!</p>
-                            <p class="text-xs mt-1 text-rose-600">សូមពិនិត្យលេខកូដឡើងវិញ ឬសាកល្បងលេខកូដគំរូ KTF-101, KTF-102។</p>
-                        </div>
-                    </div>
-                `;
-                return;
-            }
-
-            const steps = [
-                { num: 1, label: "ទទួលម៉ាស៊ីន" },
-                { num: 2, label: "កំពុងជួសជុល" },
-                { num: 3, label: "ធ្វើតេស្តគុណភាព" },
-                { num: 4, label: "រួចរាល់" }
-            ];
-
-            const progressWidth = ((record.step - 1) / 3) * 100;
-
-            let stepsHtml = steps.map(s => {
-                const isDone = s.num <= record.step;
-                const circleClass = isDone ? "bg-blue-600 text-white border-blue-600" : "bg-white text-slate-400 border-slate-300";
-                const labelClass = isDone ? "text-navy-900 font-semibold" : "text-slate-400";
-                return `
-                    <div class="flex flex-col items-center relative z-10">
-                        <div class="w-8 h-8 rounded-full border-2 ${circleClass} flex items-center justify-center text-xs font-bold transition-all">
-                            ${s.num < record.step ? '<i class="fa-solid fa-check"></i>' : s.num}
-                        </div>
-                        <span class="text-[11px] sm:text-xs mt-1.5 text-center ${labelClass}">${s.label}</span>
-                    </div>
-                `;
-            }).join('');
-
-            resultContainer.innerHTML = `
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
-                        <div>
-                            <span class="text-xs font-mono font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">${record.id}</span>
-                            <h4 class="text-base sm:text-lg font-bold text-navy-900 mt-1.5">${record.device}</h4>
-                            <p class="text-xs text-slate-500">អតិថិជន៖ ${record.customer}</p>
-                        </div>
-                        <div class="text-left sm:text-right">
-                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold ${record.step === 4 ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}">
-                                ${record.statusText}
-                            </span>
-                            <p class="text-xs text-slate-500 mt-1.5">តម្លៃប៉ាន់ស្មាន៖ <strong class="text-navy-900">${record.cost}</strong></p>
-                        </div>
-                    </div>
-
-                    <!-- Progress Bar -->
-                    <div class="relative pt-2 pb-1">
-                        <div class="absolute top-6 left-6 right-6 h-1 bg-slate-200 rounded-full">
-                            <div class="h-full bg-blue-600 rounded-full transition-all duration-500" style="width: ${progressWidth}%"></div>
-                        </div>
-                        <div class="grid grid-cols-4 gap-1">
-                            ${stepsHtml}
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                        <div><span class="text-slate-500">បញ្ហា៖</span> <span class="font-medium text-navy-900">${record.issue}</span></div>
-                        <div><span class="text-slate-500">ជាងទទួលបន្ទុក៖</span> <span class="font-medium text-navy-900">${record.technician}</span></div>
-                        <div class="sm:col-span-2"><span class="text-slate-500">ពេលវេលារំពឹងទុក៖</span> <span class="font-semibold text-blue-600">${record.eta}</span></div>
-                    </div>
-                </div>
-            `;
-        }
-
+   
         // Price Estimator Calculation
         function calculateEstimate() {
             const device = document.getElementById('est-device').value;
